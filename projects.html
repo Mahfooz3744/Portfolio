@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Md Mahfooz Haque</title>
+<script>
+  (function(){
+    try{
+      var saved = localStorage.getItem('mh-theme');
+      if(saved === 'dark' || saved === 'light'){
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    }catch(e){}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root[data-theme="dark"]{
+    --bg:#0B1015; --bg-2:#131A21; --bg-3:#1A232B;
+    --text:#E7EDF0; --text-dim:#8B98A3;
+    --amber:#FFB627; --amber-dim:#8a641c; --cyan:#2DD4BF;
+    --border:#232C34; --card-shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
+  }
+  :root[data-theme="light"]{
+    --bg:#E9EDEC; --bg-2:#FFFFFF; --bg-3:#F3F5F4;
+    --text:#12181C; --text-dim:#5B6670;
+    --amber:#B4720A; --amber-dim:#e0b877; --cyan:#0D9488;
+    --border:#D3DAD8; --card-shadow: 0 20px 40px -25px rgba(20,30,30,0.25);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:'Inter', sans-serif; transition:background .4s ease, color .4s ease; overflow-x:hidden;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  section{padding:5.5rem 8vw;}
+  @media (max-width:900px){ section{padding:4rem 6vw;} }
+  @media (max-width:640px){ section{padding:3rem 5vw;} }
+  .eyebrow{font-family:'JetBrains Mono', monospace; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--cyan); display:flex; align-items:center; gap:.6rem; margin-bottom:1rem;}
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--cyan);}
+
+  header{position:fixed; top:0; left:0; right:0; z-index:50; display:flex; justify-content:space-between; align-items:center; padding:1.2rem 8vw; background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border);}
+  .logo{font-family:'Space Grotesk'; font-weight:700; font-size:1.1rem; letter-spacing:.02em;}
+  .logo span{color:var(--amber);}
+  nav ul{display:flex; gap:2rem; list-style:none;}
+  nav a{font-size:.9rem; color:var(--text-dim); font-weight:500; transition:color .2s; padding-bottom:2px; border-bottom:2px solid transparent;}
+  nav a:hover, nav a:focus-visible{color:var(--amber);}
+  nav a.active{color:var(--text); border-bottom-color:var(--amber);}
+  .nav-right{display:flex; align-items:center; gap:1.5rem;}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .nav-toggle span{width:22px; height:2px; background:var(--text);}
+  @media (max-width:760px){
+    nav ul{position:fixed; top:64px; right:0; left:0; background:var(--bg-2); flex-direction:column; padding:1.5rem 8vw; gap:1.2rem; border-bottom:1px solid var(--border); display:none;}
+    nav ul.open{display:flex;}
+    .nav-toggle{display:flex;}
+  }
+
+  .breaker{width:56px; height:30px; border-radius:6px; background:var(--bg-3); border:1px solid var(--border); position:relative; cursor:pointer; display:flex; align-items:center; padding:3px;}
+  .breaker .lever{width:22px; height:22px; border-radius:4px; background:linear-gradient(180deg, var(--amber), var(--amber-dim)); box-shadow:0 0 8px var(--amber); transition:transform .3s cubic-bezier(.4,0,.2,1);}
+  :root[data-theme="light"] .breaker .lever{ transform:translateX(24px); background:linear-gradient(180deg, var(--cyan), #0a5f57); box-shadow:0 0 8px var(--cyan);}
+  .breaker:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+
+  #page-hero{padding-top:9rem; padding-bottom:2rem; text-align:center;}
+  #page-hero h1{font-size:clamp(1.8rem,3.4vw,2.5rem); margin-bottom:.8rem;}
+  #page-hero p{color:var(--text-dim); max-width:560px; margin:0 auto; line-height:1.8;}
+
+  /* ---------- PROJECT SHOWCASE ---------- */
+  .showcase{max-width:1000px; margin:0 auto; display:flex; flex-direction:column; gap:3rem;}
+  .proj-block{
+    background:var(--bg-2); border:1px solid var(--border); border-radius:16px;
+    display:grid; grid-template-columns:.9fr 1.4fr; overflow:hidden;
+    box-shadow:var(--card-shadow);
+  }
+  @media (max-width:800px){ .proj-block{grid-template-columns:1fr;} }
+  .proj-visual{
+    background:linear-gradient(150deg, var(--bg-3), var(--bg-2));
+    border-right:1px solid var(--border);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:2.5rem 1.5rem; text-align:center; gap:.6rem;
+  }
+  @media (max-width:800px){ .proj-visual{border-right:none; border-bottom:1px solid var(--border);} }
+  .proj-visual .num{font-family:'Space Grotesk'; font-weight:700; font-size:2.6rem; color:var(--amber); line-height:1;}
+  .proj-visual .status{font-family:'JetBrains Mono'; font-size:.7rem; color:var(--cyan); letter-spacing:.08em; border:1px solid var(--cyan); border-radius:20px; padding:.3rem .8rem;}
+  .proj-content{padding:2.2rem 2rem;}
+  .proj-content h3{font-size:1.4rem; margin-bottom:.7rem;}
+  .proj-content p{color:var(--text-dim); line-height:1.75; margin-bottom:1.2rem; font-size:.98rem;}
+  .feature-list{list-style:none; margin-bottom:1.4rem; display:flex; flex-direction:column; gap:.5rem;}
+  .feature-list li{font-size:.9rem; color:var(--text-dim); display:flex; align-items:flex-start; gap:.6rem;}
+  .feature-list li::before{content:'▸'; color:var(--amber); flex-shrink:0;}
+  .tech-row{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.4rem;}
+  .tech-chip{font-family:'JetBrains Mono'; font-size:.72rem; padding:.3rem .7rem; border:1px solid var(--border); border-radius:14px; color:var(--text-dim);}
+  .proj-link{font-family:'JetBrains Mono'; font-size:.85rem; color:var(--cyan); display:inline-flex; align-items:center; gap:.5rem; border:1px solid var(--border); padding:.65rem 1.2rem; border-radius:6px; transition:all .2s;}
+  .proj-link:hover{border-color:var(--amber); color:var(--amber);}
+
+  .cta-banner{max-width:900px; margin:3.5rem auto 0; text-align:center; background:var(--bg-2); border:1px solid var(--border); border-radius:16px; padding:3.5rem 2rem; box-shadow:var(--card-shadow);}
+  .cta-banner h2{font-size:clamp(1.5rem,3vw,2rem); margin-bottom:.8rem;}
+  .cta-banner p{color:var(--text-dim); margin-bottom:1.8rem;}
+  .btn{font-family:'JetBrains Mono'; font-size:.85rem; padding:.85rem 1.5rem; border-radius:6px; border:1px solid var(--border); transition:all .25s; display:inline-block;}
+  .btn-primary{background:var(--amber); color:#0B1015; font-weight:700; border-color:var(--amber);}
+  .btn-primary:hover{filter:brightness(1.1); transform:translateY(-2px);}
+
+  footer{text-align:center; padding:2.5rem 1rem; border-top:1px solid var(--border); color:var(--text-dim); font-family:'JetBrains Mono'; font-size:.78rem;}
+  footer .mono span{color:var(--amber);}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MD<span>.</span>dev</div>
+  <nav>
+    <ul id="navList">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <div class="breaker" id="themeSwitch" role="button" tabindex="0" aria-label="Toggle dark/light theme">
+      <div class="lever"></div>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section id="page-hero">
+  <div class="eyebrow" style="justify-content:center;">Projects</div>
+  <h1>Things I've built.</h1>
+  <p>A look at the projects I've worked on — designed, built, and deployed live.</p>
+</section>
+
+<section id="showcase">
+  <div class="showcase">
+
+    <div class="proj-block reveal">
+      <div class="proj-visual">
+        <div class="num">01</div>
+        <div class="status">LIVE</div>
+      </div>
+      <div class="proj-content">
+        <h3>SITHUB</h3>
+        <p>A web project built to streamline access to resources, with a clean and responsive front end. Built as part of my hands-on practice while training in web development.</p>
+        <ul class="feature-list">
+          <li>Fully responsive layout across devices</li>
+          <li>Clean, structured front-end code</li>
+          <li>Deployed and live on Vercel</li>
+        </ul>
+        <div class="tech-row">
+          <div class="tech-chip">HTML</div>
+          <div class="tech-chip">CSS</div>
+          <div class="tech-chip">JavaScript</div>
+          <div class="tech-chip">Bootstrap</div>
+        </div>
+        <a class="proj-link" href="https://sithub.vercel.app" target="_blank" rel="noopener">Visit Live Site →</a>
+      </div>
+    </div>
+
+    <div class="proj-block reveal">
+      <div class="proj-visual">
+        <div class="num">02</div>
+        <div class="status">LIVE</div>
+      </div>
+      <div class="proj-content">
+        <h3>Alam Telecom</h3>
+        <p>A business website built for a mobile phone parts shop — showcasing products and shop information in a clean, easy-to-navigate layout.</p>
+        <ul class="feature-list">
+          <li>Product and shop information showcase</li>
+          <li>Mobile-first responsive design</li>
+          <li>Built end-to-end for a real business</li>
+        </ul>
+        <div class="tech-row">
+          <div class="tech-chip">HTML</div>
+          <div class="tech-chip">CSS</div>
+          <div class="tech-chip">JavaScript</div>
+          <div class="tech-chip">Bootstrap</div>
+        </div>
+        <a class="proj-link" href="https://alam-telecom-six.vercel.app" target="_blank" rel="noopener">Visit Live Site →</a>
+      </div>
+    </div>
+
+    <div class="proj-block reveal">
+      <div class="proj-visual">
+        <div class="num">03</div>
+        <div class="status">LIVE</div>
+      </div>
+      <div class="proj-content">
+        <h3>Chess Club</h3>
+        <p>A club-style website with a clean layout and interactive sections, built to practice structured front-end development.</p>
+        <ul class="feature-list">
+          <li>Structured, sectioned layout</li>
+          <li>Interactive UI elements</li>
+          <li>Responsive across screen sizes</li>
+        </ul>
+        <div class="tech-row">
+          <div class="tech-chip">HTML</div>
+          <div class="tech-chip">CSS</div>
+          <div class="tech-chip">JavaScript</div>
+          <div class="tech-chip">Bootstrap</div>
+        </div>
+        <a class="proj-link" href="https://chess-club-rosy.vercel.app" target="_blank" rel="noopener">Visit Live Site →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cta-banner reveal">
+    <h2>Have a project in mind?</h2>
+    <p>Open to full-time roles and freelance web development work.</p>
+    <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+  </div>
+</section>
+
+<footer>
+  <div class="mono">Designed &amp; built by <span>Md Mahfooz Haque</span> · © 2026</div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const switchEl = document.getElementById('themeSwitch');
+  function toggleTheme(){
+    const cur = root.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('mh-theme', next); }catch(e){}
+  }
+  switchEl.addEventListener('click', toggleTheme);
+  switchEl.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleTheme(); } });
+
+  const navToggle = document.getElementById('navToggle');
+  const navList = document.getElementById('navList');
+  navToggle.addEventListener('click', () => navList.classList.toggle('open'));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

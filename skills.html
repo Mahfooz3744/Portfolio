@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills — Md Mahfooz Haque</title>
+<script>
+  (function(){
+    try{
+      var saved = localStorage.getItem('mh-theme');
+      if(saved === 'dark' || saved === 'light'){
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    }catch(e){}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root[data-theme="dark"]{
+    --bg:#0B1015; --bg-2:#131A21; --bg-3:#1A232B;
+    --text:#E7EDF0; --text-dim:#8B98A3;
+    --amber:#FFB627; --amber-dim:#8a641c; --cyan:#2DD4BF;
+    --border:#232C34; --card-shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
+  }
+  :root[data-theme="light"]{
+    --bg:#E9EDEC; --bg-2:#FFFFFF; --bg-3:#F3F5F4;
+    --text:#12181C; --text-dim:#5B6670;
+    --amber:#B4720A; --amber-dim:#e0b877; --cyan:#0D9488;
+    --border:#D3DAD8; --card-shadow: 0 20px 40px -25px rgba(20,30,30,0.25);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:'Inter', sans-serif; transition:background .4s ease, color .4s ease; overflow-x:hidden;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  section{padding:5.5rem 8vw;}
+  @media (max-width:900px){ section{padding:4rem 6vw;} }
+  @media (max-width:640px){ section{padding:3rem 5vw;} }
+  .eyebrow{font-family:'JetBrains Mono', monospace; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--cyan); display:flex; align-items:center; gap:.6rem; margin-bottom:1rem;}
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--cyan);}
+
+  header{position:fixed; top:0; left:0; right:0; z-index:50; display:flex; justify-content:space-between; align-items:center; padding:1.2rem 8vw; background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border);}
+  .logo{font-family:'Space Grotesk'; font-weight:700; font-size:1.1rem; letter-spacing:.02em;}
+  .logo span{color:var(--amber);}
+  nav ul{display:flex; gap:2rem; list-style:none;}
+  nav a{font-size:.9rem; color:var(--text-dim); font-weight:500; transition:color .2s; padding-bottom:2px; border-bottom:2px solid transparent;}
+  nav a:hover, nav a:focus-visible{color:var(--amber);}
+  nav a.active{color:var(--text); border-bottom-color:var(--amber);}
+  .nav-right{display:flex; align-items:center; gap:1.5rem;}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .nav-toggle span{width:22px; height:2px; background:var(--text);}
+  @media (max-width:760px){
+    nav ul{position:fixed; top:64px; right:0; left:0; background:var(--bg-2); flex-direction:column; padding:1.5rem 8vw; gap:1.2rem; border-bottom:1px solid var(--border); display:none;}
+    nav ul.open{display:flex;}
+    .nav-toggle{display:flex;}
+  }
+
+  .breaker{width:56px; height:30px; border-radius:6px; background:var(--bg-3); border:1px solid var(--border); position:relative; cursor:pointer; display:flex; align-items:center; padding:3px;}
+  .breaker .lever{width:22px; height:22px; border-radius:4px; background:linear-gradient(180deg, var(--amber), var(--amber-dim)); box-shadow:0 0 8px var(--amber); transition:transform .3s cubic-bezier(.4,0,.2,1);}
+  :root[data-theme="light"] .breaker .lever{ transform:translateX(24px); background:linear-gradient(180deg, var(--cyan), #0a5f57); box-shadow:0 0 8px var(--cyan);}
+  .breaker:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+
+  #page-hero{padding-top:9rem; padding-bottom:2.5rem; text-align:center;}
+  #page-hero h1{font-size:clamp(1.8rem,3.4vw,2.5rem); margin-bottom:.8rem;}
+  #page-hero p{color:var(--text-dim); max-width:560px; margin:0 auto; line-height:1.8;}
+
+  /* ---------- SKILL BARS ---------- */
+  .bars-wrap{max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:1.6rem;}
+  .bar-item{}
+  .bar-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:.5rem;}
+  .bar-top b{font-family:'Space Grotesk'; font-size:1rem;}
+  .bar-top span{font-family:'JetBrains Mono'; font-size:.8rem; color:var(--amber);}
+  .bar-track{height:8px; border-radius:6px; background:var(--bg-3); border:1px solid var(--border); overflow:hidden;}
+  .bar-fill{height:100%; border-radius:6px; background:linear-gradient(90deg, var(--cyan), var(--amber)); width:0%; transition:width 1.1s cubic-bezier(.4,0,.2,1);}
+  .bar-item.in .bar-fill{width:var(--pct);}
+
+  .note-card{max-width:800px; margin:2.2rem auto 0; border:1px dashed var(--border); border-radius:10px; padding:1rem 1.3rem; font-size:.88rem; color:var(--text-dim); font-family:'JetBrains Mono';}
+  .note-card b{color:var(--cyan);}
+
+  /* ---------- TOOLS ---------- */
+  .chip-row{display:flex; gap:.8rem; flex-wrap:wrap; max-width:800px; margin:0 auto; justify-content:center;}
+  .chip{font-family:'JetBrains Mono'; font-size:.85rem; padding:.65rem 1.2rem; border:1px solid var(--border); border-radius:24px; background:var(--bg-2); transition:border-color .2s, transform .2s;}
+  .chip:hover{border-color:var(--amber); transform:translateY(-2px);}
+
+  /* ---------- SOFT SKILLS ---------- */
+  .soft-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; max-width:1000px; margin:0 auto;}
+  @media (max-width:800px){ .soft-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:480px){ .soft-grid{grid-template-columns:1fr;} }
+  .soft-card{background:var(--bg-2); border:1px solid var(--border); border-radius:12px; padding:1.5rem 1.2rem; text-align:center; transition:transform .25s, border-color .25s;}
+  .soft-card:hover{transform:translateY(-4px); border-color:var(--amber);}
+  .soft-card .ic{font-size:1.6rem; margin-bottom:.6rem;}
+  .soft-card h4{font-size:.95rem; margin-bottom:.4rem;}
+  .soft-card p{font-size:.8rem; color:var(--text-dim); line-height:1.5;}
+
+  .cta-banner{max-width:900px; margin:0 auto; text-align:center; background:var(--bg-2); border:1px solid var(--border); border-radius:16px; padding:3.5rem 2rem; box-shadow:var(--card-shadow);}
+  .cta-banner h2{font-size:clamp(1.5rem,3vw,2rem); margin-bottom:.8rem;}
+  .cta-banner p{color:var(--text-dim); margin-bottom:1.8rem;}
+  .btn{font-family:'JetBrains Mono'; font-size:.85rem; padding:.85rem 1.5rem; border-radius:6px; border:1px solid var(--border); transition:all .25s; display:inline-block;}
+  .btn-primary{background:var(--amber); color:#0B1015; font-weight:700; border-color:var(--amber);}
+  .btn-primary:hover{filter:brightness(1.1); transform:translateY(-2px);}
+
+  footer{text-align:center; padding:2.5rem 1rem; border-top:1px solid var(--border); color:var(--text-dim); font-family:'JetBrains Mono'; font-size:.78rem;}
+  footer .mono span{color:var(--amber);}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MD<span>.</span>dev</div>
+  <nav>
+    <ul id="navList">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html" class="active">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <div class="breaker" id="themeSwitch" role="button" tabindex="0" aria-label="Toggle dark/light theme">
+      <div class="lever"></div>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section id="page-hero">
+  <div class="eyebrow" style="justify-content:center;">Skills</div>
+  <h1>What I bring to the table.</h1>
+  <p>A mix of web development and design skills, sharpened through hands-on project work.</p>
+</section>
+
+<section id="web-skills">
+  <div class="eyebrow">Web Development</div>
+  <div class="bars-wrap">
+    <div class="bar-item reveal" style="--pct:95%">
+      <div class="bar-top"><b class="mono">HTML</b><span>95%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+    <div class="bar-item reveal" style="--pct:95%">
+      <div class="bar-top"><b class="mono">CSS</b><span>95%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+    <div class="bar-item reveal" style="--pct:80%">
+      <div class="bar-top"><b class="mono">JavaScript</b><span>80%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+    <div class="bar-item reveal" style="--pct:90%">
+      <div class="bar-top"><b class="mono">Bootstrap</b><span>90%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+    <div class="bar-item reveal" style="--pct:80%">
+      <div class="bar-top"><b class="mono">PHP</b><span>80%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+    <div class="bar-item reveal" style="--pct:70%">
+      <div class="bar-top"><b class="mono">WordPress</b><span>70%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+  </div>
+  <div class="note-card">
+    <b>Note:</b> Haven't worked with databases like MySQL yet — but comfortable picking it up quickly if a freelance project needs it.
+  </div>
+</section>
+
+<section id="design-skills">
+  <div class="eyebrow">Design &amp; Creative</div>
+  <div class="bars-wrap">
+    <div class="bar-item reveal" style="--pct:80%">
+      <div class="bar-top"><b class="mono">Photoshop</b><span>80%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+    <div class="bar-item reveal" style="--pct:90%">
+      <div class="bar-top"><b class="mono">Canva</b><span>90%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+    <div class="bar-item reveal" style="--pct:98%">
+      <div class="bar-top"><b class="mono">Lightroom</b><span>98%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+    <div class="bar-item reveal" style="--pct:85%">
+      <div class="bar-top"><b class="mono">Banner Design</b><span>85%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+    <div class="bar-item reveal" style="--pct:95%">
+      <div class="bar-top"><b class="mono">Logo Design</b><span>95%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="eyebrow" style="justify-content:center;">Tools &amp; Workflow</div>
+  <h2 style="text-align:center; font-size:clamp(1.4rem,2.8vw,1.8rem); margin-bottom:2rem;">What I work in.</h2>
+  <div class="chip-row reveal">
+    <div class="chip">VS Code</div>
+    <div class="chip">GitHub</div>
+    <div class="chip">Vercel</div>
+  </div>
+</section>
+
+<section id="soft-skills">
+  <div class="eyebrow">Soft Skills</div>
+  <h2 style="font-size:clamp(1.4rem,2.8vw,1.8rem); margin-bottom:2rem;">How I work.</h2>
+  <div class="soft-grid">
+    <div class="soft-card reveal">
+      <div class="ic">🧠</div>
+      <h4>Self-Learning</h4>
+      <p>Picked up an entire tech stack independently, project by project.</p>
+    </div>
+    <div class="soft-card reveal">
+      <div class="ic">🧩</div>
+      <h4>Problem-Solving</h4>
+      <p>Comfortable debugging and figuring things out as I build.</p>
+    </div>
+    <div class="soft-card reveal">
+      <div class="ic">🔄</div>
+      <h4>Adaptability</h4>
+      <p>Quick to pick up new tools and workflows on the go.</p>
+    </div>
+    <div class="soft-card reveal">
+      <div class="ic">⏱️</div>
+      <h4>Time Management</h4>
+      <p>Keeps projects on track from start to deployment.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="cta-banner reveal">
+    <h2>Looking for these skills?</h2>
+    <p>Open to full-time roles and freelance web development work.</p>
+    <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+  </div>
+</section>
+
+<footer>
+  <div class="mono">Designed &amp; built by <span>Md Mahfooz Haque</span> · © 2026</div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const switchEl = document.getElementById('themeSwitch');
+  function toggleTheme(){
+    const cur = root.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('mh-theme', next); }catch(e){}
+  }
+  switchEl.addEventListener('click', toggleTheme);
+  switchEl.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleTheme(); } });
+
+  const navToggle = document.getElementById('navToggle');
+  const navList = document.getElementById('navList');
+  navToggle.addEventListener('click', () => navList.classList.toggle('open'));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
